@@ -3,6 +3,9 @@ packages:
   - examples/*
 
 catalogMode: strict
+cleanupUnusedCatalogs: true
+minimumReleaseAge: 10080
+strictDepBuilds: true
 
 catalog:
   '@types/react': 19.2.14
