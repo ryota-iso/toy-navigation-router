@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useBlocker, useBeforeNavigate, useNavigate } from "toy-navigate-router/react";
 import { block } from "toy-navigate-router";
-import { AppShell } from "../shell";
+import { AppShell } from "../../shell";
 
 export default function Settings() {
   const [dirty, setDirty] = useState(false);

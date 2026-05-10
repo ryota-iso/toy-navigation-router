@@ -4,25 +4,25 @@ export const router = createRouter({
   routes: [
     {
       path: "/",
-      component: () => import("./pages/home"),
+      component: () => import("./pages/page"),
     },
     {
       path: "/users",
-      component: () => import("./pages/users"),
+      component: () => import("./pages/users/page"),
       children: [
         {
           path: ":id",
-          component: () => import("./pages/user-detail"),
+          component: () => import("./pages/users/[id]/page"),
         },
       ],
     },
     {
       path: "/settings",
-      component: () => import("./pages/settings"),
+      component: () => import("./pages/settings/page"),
     },
     {
       path: "*",
-      component: () => import("./pages/not-found"),
+      component: () => import("./pages/not-found/page"),
     },
   ],
 });
