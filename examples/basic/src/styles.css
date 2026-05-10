@@ -45,28 +45,21 @@ code {
 
 .app {
   background:
-    linear-gradient(#ffffff 0 0) padding-box,
+    linear-gradient(to right, rgb(0 0 0 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 4%) 1px, transparent 1px), linear-gradient(#ffffff 0 0),
     radial-gradient(circle at top, rgb(0 112 243 / 10%), transparent 36rem);
+  background-size:
+    48px 48px,
+    48px 48px,
+    auto,
+    auto;
   color: #000000;
   min-height: 100vh;
 }
 
-.app::before {
-  background-image:
-    linear-gradient(to right, rgb(0 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(0 0 0 / 4%) 1px, transparent 1px);
-  background-size: 48px 48px;
-  content: "";
-  inset: 0;
-  mask-image: linear-gradient(to bottom, #000000, transparent 42rem);
-  pointer-events: none;
-  position: fixed;
-}
-
 .topbar {
   align-items: center;
-  backdrop-filter: blur(16px);
-  background: rgb(255 255 255 / 82%);
+  background: rgb(255 255 255 / 96%);
   border-bottom: 1px solid #eaeaea;
   display: grid;
   gap: 24px;
