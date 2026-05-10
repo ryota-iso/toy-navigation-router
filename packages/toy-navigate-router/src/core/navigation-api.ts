@@ -1,3 +1,5 @@
+import { NavigationApiUnavailableError } from "./errors";
+
 export type ToyNavigationResult = {
   committed: Promise<unknown>;
   finished: Promise<unknown>;
@@ -68,9 +70,7 @@ export function getNavigation(): ToyNavigation {
   const navigation = (globalThis as { navigation?: ToyNavigation }).navigation;
 
   if (!navigation) {
-    throw new Error(
-      "Navigation API is required. toy-navigate-router does not support History API fallback.",
-    );
+    throw new NavigationApiUnavailableError();
   }
 
   return navigation;

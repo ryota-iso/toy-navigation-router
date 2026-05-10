@@ -1,6 +1,11 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { createRouter } from "./create-router";
-import { CrossOriginRedirectError, NavigationBlockedError } from "./errors";
+import {
+  CrossOriginRedirectError,
+  NavigationApiUnavailableError,
+  NavigationBlockedError,
+  ToyNavigateRouterError,
+} from "./errors";
 import type { ToyNavigateEvent, ToyNavigation, ToyNavigationResult } from "./navigation-api";
 import { block, redirect } from "./navigation-result";
 
@@ -90,9 +95,17 @@ describe("RouterImpl", () => {
 
     const router = createRouter({ routes: [{ path: "/" }] });
 
-    expect(() => router.start()).toThrow(
-      "Navigation API is required. toy-navigate-router does not support History API fallback.",
-    );
+    expect(() => router.start()).toThrow(NavigationApiUnavailableError);
+
+    try {
+      router.start();
+    } catch (error) {
+      expect(error).toBeInstanceOf(ToyNavigateRouterError);
+      expect(error).toHaveProperty(
+        "message",
+        "Navigation API is required. toy-navigate-router does not support History API fallback.",
+      );
+    }
   });
 
   it("returns route match availability", () => {

@@ -8,13 +8,14 @@ import type {
   RouterSnapshot,
 } from "../core/types";
 import type { Router } from "../core/router";
+import { RouterProviderMissingError } from "../core/errors";
 import { RouterContext } from "./context";
 
 export function useRouter(): Router {
   const router = useContext(RouterContext);
 
   if (!router) {
-    throw new Error("useRouter must be used inside RouterProvider.");
+    throw new RouterProviderMissingError();
   }
 
   return router;
