@@ -45,6 +45,45 @@ describe("RouterImpl", () => {
     expect(router.getSnapshot().matches[0]?.params).toEqual({ id: "1" });
   });
 
+  it("keeps initial status while initial route component is pending", async () => {
+    installNavigation();
+    installWindow("/users/1");
+
+    const resolveComponent = createDeferredResolver();
+    const pendingComponent = new Promise<{ default: () => null }>((resolve) => {
+      resolveComponent.current = () => {
+        resolve({
+          default: function TestComponent() {
+            return null;
+          },
+        });
+      };
+    });
+    const router = createRouter({
+      routes: [
+        {
+          path: "/users/:id",
+          component: () => pendingComponent,
+        },
+      ],
+    });
+
+    router.start();
+    await Promise.resolve();
+
+    expect(router.getSnapshot().status).toBe("initial");
+    expect(router.getSnapshot().location.pathname).toBe("/");
+    expect(router.getSnapshot().matches).toEqual([]);
+
+    resolveComponent.current();
+
+    await vi.waitFor(() => {
+      expect(router.getSnapshot().status).toBe("idle");
+    });
+    expect(router.getSnapshot().location.pathname).toBe("/users/1");
+    expect(router.getSnapshot().matches[0]?.params).toEqual({ id: "1" });
+  });
+
   it("throws on start when Navigation API is not available", () => {
     Reflect.deleteProperty(globalThis, "navigation");
 
@@ -142,6 +181,66 @@ describe("RouterImpl", () => {
     expect(calls).toEqual(["first"]);
   });
 
+  it("keeps current location and matches while preparing a loading navigation", async () => {
+    installWindow("/");
+
+    const resolveInitialComponent = createDeferredResolver();
+    const initialComponent = new Promise<{ default: () => null }>((resolve) => {
+      resolveInitialComponent.current = () => {
+        resolve({
+          default: function InitialComponent() {
+            return null;
+          },
+        });
+      };
+    });
+    const resolveNextComponent = createDeferredResolver();
+    const nextComponent = new Promise<{ default: () => null }>((resolve) => {
+      resolveNextComponent.current = () => {
+        resolve({
+          default: function NextComponent() {
+            return null;
+          },
+        });
+      };
+    });
+    const router = createRouter({
+      routes: [
+        { path: "/", component: () => initialComponent },
+        { path: "/next", component: () => nextComponent },
+      ],
+    });
+
+    installNavigation();
+    router.start();
+    resolveInitialComponent.current();
+
+    await vi.waitFor(() => {
+      expect(router.getSnapshot().status).toBe("idle");
+    });
+
+    const currentLocation = router.getSnapshot().location;
+    const currentMatches = router.getSnapshot().matches;
+    const preparation = router.prepareNavigation({
+      event: createNavigateEvent("/next"),
+      controller: createPrecommitController(),
+    });
+
+    await vi.waitFor(() => {
+      expect(router.getSnapshot().status).toBe("loading");
+    });
+    expect(router.getSnapshot().location).toBe(currentLocation);
+    expect(router.getSnapshot().matches).toBe(currentMatches);
+
+    resolveNextComponent.current();
+
+    await expect(preparation).resolves.toMatchObject({
+      type: "allow",
+    });
+    expect(router.getSnapshot().location).toBe(currentLocation);
+    expect(router.getSnapshot().matches).toBe(currentMatches);
+  });
+
   it("uses Navigation API for programmatic navigation", async () => {
     const navigation = installNavigation();
     const router = createRouter({ routes: [{ path: "/settings" }] });
@@ -162,6 +261,14 @@ function lazyComponent() {
       return null;
     },
   });
+}
+
+function createDeferredResolver(): { current: () => void } {
+  return {
+    current: () => {
+      throw new Error("Deferred resolver was not initialized");
+    },
+  };
 }
 
 function installNavigation(): ToyNavigation & {

@@ -317,16 +317,6 @@ export class RouterImpl implements Router {
     try {
       const matches = this.match(location.pathname);
 
-      this.store.setSnapshot({
-        ...this.store.getSnapshot(),
-        status: "loading",
-        location,
-        matches,
-        error: null,
-        navigation: null,
-        blocker: null,
-      });
-
       await this.loadMatches(matches);
 
       this.store.setSnapshot({

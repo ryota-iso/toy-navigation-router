@@ -10,7 +10,7 @@ type RouteRendererProps = {
 export function RouteRenderer({ fallback, errorFallback }: RouteRendererProps) {
   const snapshot = useRouterState();
 
-  if (snapshot.status === "initial" || snapshot.status === "loading") {
+  if (snapshot.status === "initial") {
     return <>{fallback}</>;
   }
 
