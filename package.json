@@ -8,6 +8,9 @@
   ],
   "scripts": {
     "check": "pnpm --filter toy-navigate-router run check",
+    "check:examples": "pnpm --filter toy-navigate-router-basic-example run check",
+    "dev:basic": "pnpm --filter toy-navigate-router-basic-example run dev",
+    "build:examples": "pnpm --filter toy-navigate-router-basic-example run build",
     "test": "pnpm --filter toy-navigate-router run test",
     "pack": "pnpm --filter toy-navigate-router run pack"
   },

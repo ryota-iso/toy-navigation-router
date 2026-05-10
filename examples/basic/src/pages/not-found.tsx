@@ -1,0 +1,15 @@
+import { useLocation } from "toy-navigate-router/react";
+import { AppShell } from "../shell";
+
+export default function NotFound() {
+  const location = useLocation();
+
+  return (
+    <AppShell title="Not Found">
+      <section className="panel">
+        <h2>404</h2>
+        <p>{location.pathname} に一致する route がない。</p>
+      </section>
+    </AppShell>
+  );
+}
