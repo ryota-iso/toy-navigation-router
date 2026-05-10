@@ -10,7 +10,6 @@ export type RouteObject = {
   index?: boolean;
   component?: LazyRouteComponent;
   children?: RouteObject[];
-  errorComponent?: LazyRouteComponent;
   meta?: Record<string, unknown>;
 };
 
@@ -22,7 +21,6 @@ export type RouteRecord = {
   parent: RouteRecord | null;
   children: RouteRecord[];
   component?: LazyRouteComponent;
-  errorComponent?: LazyRouteComponent;
   meta?: Record<string, unknown>;
   score: number;
   order: number;

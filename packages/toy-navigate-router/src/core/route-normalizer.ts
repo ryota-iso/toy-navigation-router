@@ -41,7 +41,6 @@ function normalizeRoute(
     score: scorePath(fullPath, route.index === true),
     order,
     ...(route.component ? { component: route.component } : {}),
-    ...(route.errorComponent ? { errorComponent: route.errorComponent } : {}),
     ...(route.meta ? { meta: route.meta } : {}),
   };
 

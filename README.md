@@ -145,7 +145,6 @@ type RouteObject = {
   index?: boolean;
   component?: () => Promise<{ default: ComponentType<unknown> }>;
   children?: RouteObject[];
-  errorComponent?: () => Promise<{ default: ComponentType<unknown> }>;
   meta?: Record<string, unknown>;
 };
 ```
