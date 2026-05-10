@@ -1,0 +1,19 @@
+{
+  "name": "toy-navigation-router-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "check": "pnpm --filter toy-navigation-router run check",
+    "check:examples": "pnpm --filter toy-navigation-router-basic-example run check",
+    "dev:basic": "pnpm --filter toy-navigation-router-basic-example run dev",
+    "build:examples": "pnpm --filter toy-navigation-router-basic-example run build",
+    "test": "pnpm --filter toy-navigation-router run test",
+    "pack": "pnpm --filter toy-navigation-router run pack"
+  },
+  "devDependencies": {},
+  "packageManager": "pnpm@11.0.9"
+}

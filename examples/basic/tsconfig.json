@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"],
+    "paths": {
+      "toy-navigation-router": ["../../packages/toy-navigation-router/src/index.ts"],
+      "toy-navigation-router/react": ["../../packages/toy-navigation-router/src/react.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

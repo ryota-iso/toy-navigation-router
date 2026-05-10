@@ -1,0 +1,22 @@
+{
+  "name": "toy-navigation-router-basic-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "vp check",
+    "dev": "vp dev",
+    "build": "vp build"
+  },
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "toy-navigation-router": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}
