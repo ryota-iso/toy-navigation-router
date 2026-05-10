@@ -17,3 +17,13 @@ export class RouteNotFoundError extends Error {
     this.name = "RouteNotFoundError";
   }
 }
+
+export class CrossOriginRedirectError extends Error {
+  readonly to: string;
+
+  constructor(to: string) {
+    super(`Cross-origin redirects are not allowed: ${to}`);
+    this.name = "CrossOriginRedirectError";
+    this.to = to;
+  }
+}

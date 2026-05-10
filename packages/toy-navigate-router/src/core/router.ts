@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { ComponentCache } from "./component-cache";
-import { NavigationBlockedError, RouteNotFoundError } from "./errors";
+import { CrossOriginRedirectError, NavigationBlockedError, RouteNotFoundError } from "./errors";
 import { matchRoutes } from "./matcher";
 import { getNavigation } from "./navigation-api";
 import type {
@@ -348,6 +348,10 @@ export class RouterImpl implements Router {
     for (const hook of this.beforeNavigateHooks) {
       const decision = normalizeBeforeNavigateResult(await hook(context));
 
+      if (decision.type === "redirect" && !isSameOriginUrl(decision.to)) {
+        throw new CrossOriginRedirectError(decision.to);
+      }
+
       if (decision.type !== "allow") {
         return decision;
       }
@@ -416,4 +420,10 @@ function createLocationFromUrl(
     state: entry?.getState?.() ?? null,
     key: entry?.key ?? "",
   };
+}
+
+function isSameOriginUrl(href: string): boolean {
+  const url = new URL(href, window.location.href);
+
+  return url.origin === window.location.origin;
 }

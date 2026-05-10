@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { createRouter } from "./create-router";
-import { NavigationBlockedError } from "./errors";
+import { CrossOriginRedirectError, NavigationBlockedError } from "./errors";
 import type { ToyNavigateEvent, ToyNavigation, ToyNavigationResult } from "./navigation-api";
 import { block, redirect } from "./navigation-result";
 
@@ -159,6 +159,34 @@ describe("RouterImpl", () => {
         controller: createPrecommitController(),
       }),
     ).resolves.toEqual({ type: "redirect", to: "/login" });
+  });
+
+  it("returns redirect result for same-origin absolute redirect URLs", async () => {
+    const router = createRouter({ routes: [{ path: "/next" }] });
+
+    router.registerBeforeNavigateHook(() => redirect("https://toy.local/login"));
+
+    await expect(
+      router.prepareNavigation({
+        event: createNavigateEvent("/next"),
+        controller: createPrecommitController(),
+      }),
+    ).resolves.toEqual({ type: "redirect", to: "https://toy.local/login" });
+  });
+
+  it("throws when a hook returns a cross-origin redirect", async () => {
+    const router = createRouter({ routes: [{ path: "/next" }] });
+
+    router.registerBeforeNavigateHook(() => redirect("https://example.com/login"));
+
+    await expect(
+      router.prepareNavigation({
+        event: createNavigateEvent("/next"),
+        controller: createPrecommitController(),
+      }),
+    ).rejects.toThrow(CrossOriginRedirectError);
+    expect(router.getSnapshot().status).toBe("error");
+    expect(router.getSnapshot().error).toBeInstanceOf(CrossOriginRedirectError);
   });
 
   it("runs hooks sequentially and stops at first block", async () => {
