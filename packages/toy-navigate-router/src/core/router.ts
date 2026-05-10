@@ -106,6 +106,7 @@ export class RouterImpl implements Router {
   private componentCache = new ComponentCache();
   private beforeNavigateHooks = new Set<BeforeNavigateHandler>();
   private driver: NavigationDriver;
+  private initializationGeneration = 0;
 
   constructor(options: CreateRouterOptions) {
     this.routes = normalizeRoutes(options.routes);
@@ -121,7 +122,8 @@ export class RouterImpl implements Router {
     this.driver.start();
     this.started = true;
 
-    void this.initializeFromCurrentLocation();
+    this.initializationGeneration += 1;
+    void this.initializeFromCurrentLocation(this.initializationGeneration);
   }
 
   stop(): void {
@@ -131,6 +133,7 @@ export class RouterImpl implements Router {
 
     this.driver.stop();
     this.started = false;
+    this.initializationGeneration += 1;
   }
 
   subscribe = (listener: Listener): (() => void) => {
@@ -310,7 +313,7 @@ export class RouterImpl implements Router {
     return this.componentCache.get(routeId);
   }
 
-  private async initializeFromCurrentLocation(): Promise<void> {
+  private async initializeFromCurrentLocation(generation: number): Promise<void> {
     const navigation = getNavigation();
     const location = createLocationFromUrl(window.location.href, navigation.currentEntry);
 
@@ -318,6 +321,10 @@ export class RouterImpl implements Router {
       const matches = this.match(location.pathname);
 
       await this.loadMatches(matches);
+
+      if (!this.canCommitInitialSnapshot(generation)) {
+        return;
+      }
 
       this.store.setSnapshot({
         status: "idle",
@@ -328,6 +335,10 @@ export class RouterImpl implements Router {
         blocker: null,
       });
     } catch (error) {
+      if (!this.canCommitInitialSnapshot(generation)) {
+        return;
+      }
+
       this.store.setSnapshot({
         ...this.store.getSnapshot(),
         status: "error",
@@ -337,6 +348,14 @@ export class RouterImpl implements Router {
         blocker: null,
       });
     }
+  }
+
+  private canCommitInitialSnapshot(generation: number): boolean {
+    return (
+      this.started &&
+      this.initializationGeneration === generation &&
+      this.store.getSnapshot().status === "initial"
+    );
   }
 
   private async runBeforeNavigateHooks(context: {

@@ -90,6 +90,93 @@ describe("RouterImpl", () => {
     expect(router.getSnapshot().matches[0]?.params).toEqual({ id: "1" });
   });
 
+  it("does not let pending initialization overwrite a committed navigation", async () => {
+    installNavigation();
+    installWindow("/users/1");
+
+    const resolveInitialComponent = createDeferredResolver();
+    const initialComponent = new Promise<{ default: () => null }>((resolve) => {
+      resolveInitialComponent.current = () => {
+        resolve({
+          default: function InitialComponent() {
+            return null;
+          },
+        });
+      };
+    });
+    const router = createRouter({
+      routes: [
+        {
+          path: "/users/:id",
+          component: () => initialComponent,
+        },
+        {
+          path: "/next",
+          component: lazyComponent,
+        },
+      ],
+    });
+
+    router.start();
+    await Promise.resolve();
+
+    const preparation = await router.prepareNavigation({
+      event: createNavigateEvent("/next"),
+      controller: createPrecommitController(),
+    });
+
+    expect(preparation.type).toBe("allow");
+
+    if (preparation.type !== "allow") {
+      throw new Error("Navigation preparation was expected to be allowed");
+    }
+
+    await router.commitPreparedNavigation(preparation.transition, new AbortController().signal);
+    expect(router.getSnapshot().location.pathname).toBe("/next");
+
+    resolveInitialComponent.current();
+    await flushPromises();
+
+    expect(router.getSnapshot().status).toBe("idle");
+    expect(router.getSnapshot().location.pathname).toBe("/next");
+    expect(router.getSnapshot().matches[0]?.route.fullPath).toBe("/next");
+  });
+
+  it("does not update snapshot when pending initialization finishes after stop", async () => {
+    installNavigation();
+    installWindow("/users/1");
+
+    const resolveInitialComponent = createDeferredResolver();
+    const initialComponent = new Promise<{ default: () => null }>((resolve) => {
+      resolveInitialComponent.current = () => {
+        resolve({
+          default: function InitialComponent() {
+            return null;
+          },
+        });
+      };
+    });
+    const router = createRouter({
+      routes: [
+        {
+          path: "/users/:id",
+          component: () => initialComponent,
+        },
+      ],
+    });
+
+    router.start();
+    await Promise.resolve();
+    router.stop();
+
+    resolveInitialComponent.current();
+    await flushPromises();
+
+    expect(router.getSnapshot().status).toBe("initial");
+    expect(router.getSnapshot().location.pathname).toBe("/");
+    expect(router.getSnapshot().matches).toEqual([]);
+  });
+
   it("throws on start when Navigation API is not available", () => {
     Reflect.deleteProperty(globalThis, "navigation");
 
@@ -387,4 +474,9 @@ function installWindow(pathname: string): void {
 
 function getWindow(): { location: Location | URL } {
   return (globalThis as { window: { location: Location | URL } }).window;
+}
+
+async function flushPromises(): Promise<void> {
+  await Promise.resolve();
+  await Promise.resolve();
 }
