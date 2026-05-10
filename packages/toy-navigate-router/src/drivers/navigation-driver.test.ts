@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createNavigationDriver, shouldIntercept } from "./navigation-driver";
-import type { ToyNavigateEvent, ToyNavigation } from "../core/navigation-api";
+import { NavigationBlockedError } from "../core/errors";
+import type {
+  ToyNavigateEvent,
+  ToyNavigation,
+  ToyNavigationEventMap,
+} from "../core/navigation-api";
 import type { Router } from "../core/router";
 
 const originalNavigation = (globalThis as { navigation?: ToyNavigation }).navigation;
@@ -59,8 +64,10 @@ describe("navigation driver", () => {
   it("does not call intercept for non-cancelable events", () => {
     const router = createRouterMock({ canMatch: true });
     let listener: ((event: ToyNavigateEvent) => void) | null = null;
-    const navigation = installNavigation((nextListener) => {
-      listener = nextListener;
+    const navigation = installNavigation((type, nextListener) => {
+      if (type === "navigate") {
+        listener = nextListener as (event: ToyNavigateEvent) => void;
+      }
     });
     const driver = createNavigationDriver(router);
     const event = createNavigateEvent("/settings", { cancelable: false });
@@ -93,8 +100,10 @@ describe("navigation driver", () => {
     });
     let listener: ((event: ToyNavigateEvent) => void) | null = null;
 
-    installNavigation((nextListener) => {
-      listener = nextListener;
+    installNavigation((type, nextListener) => {
+      if (type === "navigate") {
+        listener = nextListener as (event: ToyNavigateEvent) => void;
+      }
     });
 
     const driver = createNavigationDriver(router);
@@ -118,6 +127,55 @@ describe("navigation driver", () => {
     expect(commitPreparedNavigation).toHaveBeenCalledWith(transition, event.signal);
   });
 
+  it("prevents default navigateerror handling for blocked navigations", () => {
+    const router = createRouterMock({ canMatch: true });
+    const listeners = createNavigationListeners();
+
+    installNavigation((type, listener) => {
+      if (type === "navigate") {
+        listeners.navigate = listener as (event: ToyNavigateEvent) => void;
+        return;
+      }
+
+      listeners.navigateerror = listener as (event: ErrorEvent) => void;
+    });
+
+    const driver = createNavigationDriver(router);
+    const preventDefault = vi.fn();
+    const event = createNavigateErrorEvent(
+      new NavigationBlockedError("dirty form"),
+      preventDefault,
+    );
+
+    driver.start();
+    emitNavigateError(listeners.navigateerror, event);
+
+    expect(preventDefault).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not prevent default navigateerror handling for unexpected errors", () => {
+    const router = createRouterMock({ canMatch: true });
+    const listeners = createNavigationListeners();
+
+    installNavigation((type, listener) => {
+      if (type === "navigate") {
+        listeners.navigate = listener as (event: ToyNavigateEvent) => void;
+        return;
+      }
+
+      listeners.navigateerror = listener as (event: ErrorEvent) => void;
+    });
+
+    const driver = createNavigationDriver(router);
+    const preventDefault = vi.fn();
+    const event = createNavigateErrorEvent(new Error("loader failed"), preventDefault);
+
+    driver.start();
+    emitNavigateError(listeners.navigateerror, event);
+
+    expect(preventDefault).not.toHaveBeenCalled();
+  });
+
   it("intercepts unknown URLs when a splat route can match", () => {
     const router = createRouterMock({ canMatch: true });
     const event = createNavigateEvent("/unknown");
@@ -127,11 +185,14 @@ describe("navigation driver", () => {
 });
 
 function installNavigation(
-  onListener: (listener: (event: ToyNavigateEvent) => void) => void,
+  onListener: <TType extends keyof ToyNavigationEventMap>(
+    type: TType,
+    listener: (event: ToyNavigationEventMap[TType]) => void,
+  ) => void,
 ): ToyNavigation & { addEventListener: ReturnType<typeof vi.fn> } {
   const navigation = {
     addEventListener: vi.fn((_type, listener) => {
-      onListener(listener);
+      onListener(_type, listener);
     }),
     removeEventListener: vi.fn(),
     navigate: vi.fn(),
@@ -148,6 +209,17 @@ function emitNavigate(
 ): void {
   if (!listener) {
     throw new Error("navigate listener was not registered");
+  }
+
+  listener(event);
+}
+
+function emitNavigateError(
+  listener: ((event: ErrorEvent) => void) | null,
+  event: ErrorEvent,
+): void {
+  if (!listener) {
+    throw new Error("navigateerror listener was not registered");
   }
 
   listener(event);
@@ -204,6 +276,26 @@ function createLocation(pathname: string) {
     hash: "",
     state: null,
     key: "",
+  };
+}
+
+function createNavigateErrorEvent(
+  error: unknown,
+  preventDefault: ReturnType<typeof vi.fn>,
+): ErrorEvent {
+  return {
+    error,
+    preventDefault,
+  } as unknown as ErrorEvent;
+}
+
+function createNavigationListeners(): {
+  navigate: ((event: ToyNavigateEvent) => void) | null;
+  navigateerror: ((event: ErrorEvent) => void) | null;
+} {
+  return {
+    navigate: null,
+    navigateerror: null,
   };
 }
 

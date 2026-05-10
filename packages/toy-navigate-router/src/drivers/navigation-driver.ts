@@ -15,10 +15,12 @@ export function createNavigationDriver(router: Router): NavigationDriver {
   function start(): void {
     navigation = getNavigation();
     navigation.addEventListener("navigate", onNavigate);
+    navigation.addEventListener("navigateerror", onNavigateError);
   }
 
   function stop(): void {
     navigation?.removeEventListener("navigate", onNavigate);
+    navigation?.removeEventListener("navigateerror", onNavigateError);
     navigation = null;
   }
 
@@ -58,6 +60,12 @@ export function createNavigationDriver(router: Router): NavigationDriver {
         });
       },
     });
+  }
+
+  function onNavigateError(event: ErrorEvent): void {
+    if (event.error instanceof NavigationBlockedError) {
+      event.preventDefault();
+    }
   }
 
   return {

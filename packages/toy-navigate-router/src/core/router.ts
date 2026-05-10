@@ -150,7 +150,7 @@ export class RouterImpl implements Router {
         ...(options.info !== undefined ? { info: options.info } : {}),
       });
 
-      await result.finished;
+      await Promise.all([result.committed, result.finished]);
 
       return { type: "success" };
     } catch (error) {

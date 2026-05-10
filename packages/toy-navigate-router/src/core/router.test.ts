@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { createRouter } from "./create-router";
-import type { ToyNavigateEvent, ToyNavigation } from "./navigation-api";
+import { NavigationBlockedError } from "./errors";
+import type { ToyNavigateEvent, ToyNavigation, ToyNavigationResult } from "./navigation-api";
 import { block, redirect } from "./navigation-result";
 
 const originalNavigation = (globalThis as { navigation?: ToyNavigation }).navigation;
@@ -253,6 +254,24 @@ describe("RouterImpl", () => {
       history: "push",
     });
   });
+
+  it("returns blocked when programmatic navigation promises reject with NavigationBlockedError", async () => {
+    const error = new NavigationBlockedError("dirty form");
+    const navigation = installNavigation({
+      committed: Promise.reject(error),
+      finished: Promise.reject(error),
+    });
+    const router = createRouter({ routes: [{ path: "/settings" }] });
+
+    await expect(router.navigate("/settings")).resolves.toEqual({
+      type: "blocked",
+      reason: "dirty form",
+    });
+
+    expect(navigation.navigate).toHaveBeenCalledWith("/settings", {
+      history: "push",
+    });
+  });
 });
 
 function lazyComponent() {
@@ -271,7 +290,12 @@ function createDeferredResolver(): { current: () => void } {
   };
 }
 
-function installNavigation(): ToyNavigation & {
+function installNavigation(
+  result: ToyNavigationResult = {
+    committed: Promise.resolve(),
+    finished: Promise.resolve(),
+  },
+): ToyNavigation & {
   navigate: ReturnType<typeof vi.fn>;
 } {
   const navigation = {
@@ -281,10 +305,7 @@ function installNavigation(): ToyNavigation & {
     },
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
-    navigate: vi.fn(() => ({
-      committed: Promise.resolve(),
-      finished: Promise.resolve(),
-    })),
+    navigate: vi.fn(() => result),
   } satisfies ToyNavigation & { navigate: ReturnType<typeof vi.fn> };
 
   (globalThis as { navigation?: ToyNavigation }).navigation = navigation;

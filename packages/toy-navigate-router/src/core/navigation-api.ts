@@ -8,10 +8,21 @@ export type ToyNavigationEntry = {
   getState?: () => unknown;
 };
 
+export type ToyNavigationEventMap = {
+  navigate: ToyNavigateEvent;
+  navigateerror: ErrorEvent;
+};
+
 export type ToyNavigation = {
   currentEntry?: ToyNavigationEntry;
-  addEventListener: (type: "navigate", listener: (event: ToyNavigateEvent) => void) => void;
-  removeEventListener: (type: "navigate", listener: (event: ToyNavigateEvent) => void) => void;
+  addEventListener: <TType extends keyof ToyNavigationEventMap>(
+    type: TType,
+    listener: (event: ToyNavigationEventMap[TType]) => void,
+  ) => void;
+  removeEventListener: <TType extends keyof ToyNavigationEventMap>(
+    type: TType,
+    listener: (event: ToyNavigationEventMap[TType]) => void,
+  ) => void;
   navigate: (
     url: string,
     options?: {
