@@ -1,11 +1,11 @@
-import type { BlockResult, RedirectResult } from './types';
+import type { BlockResult, RedirectResult } from "./types";
 
 export function redirect(
   to: string,
   options: { replace?: boolean; state?: unknown } = {},
 ): RedirectResult {
   return {
-    type: 'redirect',
+    type: "redirect",
     to,
     ...(options.replace !== undefined ? { replace: options.replace } : {}),
     ...(options.state !== undefined ? { state: options.state } : {}),
@@ -14,7 +14,7 @@ export function redirect(
 
 export function block(reason?: string): BlockResult {
   return {
-    type: 'block',
+    type: "block",
     ...(reason !== undefined ? { reason } : {}),
   };
 }

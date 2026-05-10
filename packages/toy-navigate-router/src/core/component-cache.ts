@@ -1,5 +1,5 @@
-import type { ComponentType } from 'react';
-import type { RouteRecord } from './types';
+import type { ComponentType } from "react";
+import type { RouteRecord } from "./types";
 
 export class ComponentCache {
   private cache = new Map<string, ComponentType<unknown>>();

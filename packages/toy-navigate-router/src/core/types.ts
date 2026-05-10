@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType } from "react";
 
 export type LazyRouteComponent = () => Promise<{
   default: ComponentType<unknown>;
@@ -34,7 +34,7 @@ export type RouteMatch = {
   pathname: string;
 };
 
-export type NavigationType = 'push' | 'replace' | 'reload' | 'traverse';
+export type NavigationType = "push" | "replace" | "reload" | "traverse";
 
 export type RouterLocation = {
   href: string;
@@ -45,19 +45,13 @@ export type RouterLocation = {
   key: string;
 };
 
-export type RouterStatus =
-  | 'initial'
-  | 'idle'
-  | 'checking'
-  | 'loading'
-  | 'blocked'
-  | 'error';
+export type RouterStatus = "initial" | "idle" | "checking" | "loading" | "blocked" | "error";
 
 export type RouterSnapshot = {
   status: RouterStatus;
   location: RouterLocation;
   matches: RouteMatch[];
-  error: unknown | null;
+  error: unknown;
   navigation: null | {
     from: RouterLocation;
     to: RouterLocation;
@@ -82,9 +76,9 @@ export type NavigateOptions = {
 };
 
 export type NavigationOutcome =
-  | { type: 'success' }
-  | { type: 'blocked'; reason?: string }
-  | { type: 'error'; error: unknown };
+  | { type: "success" }
+  | { type: "blocked"; reason?: string }
+  | { type: "error"; error: unknown };
 
 export type BeforeNavigateContext = {
   from: RouterLocation;
@@ -94,23 +88,18 @@ export type BeforeNavigateContext = {
 };
 
 export type RedirectResult = {
-  type: 'redirect';
+  type: "redirect";
   to: string;
   replace?: boolean;
   state?: unknown;
 };
 
 export type BlockResult = {
-  type: 'block';
+  type: "block";
   reason?: string;
 };
 
-export type BeforeNavigateResult =
-  | void
-  | true
-  | false
-  | RedirectResult
-  | BlockResult;
+export type BeforeNavigateResult = void | true | false | RedirectResult | BlockResult;
 
 export type BeforeNavigateHandler = (
   context: BeforeNavigateContext,

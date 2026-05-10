@@ -1,35 +1,16 @@
 {
-  "name": "toy-navigate-router",
-  "version": "0.1.0",
+  "name": "toy-navigate-router-workspace",
+  "private": true,
   "type": "module",
-  "sideEffects": false,
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./react": {
-      "types": "./dist/react.d.ts",
-      "import": "./dist/react.js"
-    }
-  },
-  "files": [
-    "dist"
+  "workspaces": [
+    "packages/*",
+    "examples/*"
   ],
-  "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+  "scripts": {
+    "check": "pnpm --filter toy-navigate-router run check",
+    "test": "pnpm --filter toy-navigate-router run test",
+    "pack": "pnpm --filter toy-navigate-router run pack"
   },
-  "dependencies": {},
-  "devDependencies": {
-    "@testing-library/react": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "jsdom": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "typescript": "latest",
-    "vite-plus": "latest",
-    "vitest": "latest"
-  }
+  "devDependencies": {},
+  "packageManager": "pnpm@11.0.9"
 }
