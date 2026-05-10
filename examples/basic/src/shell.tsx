@@ -15,8 +15,10 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
 
   return (
     <main className="app">
-      <aside className="sidebar">
-        <div className="brand">toy-navigate-router</div>
+      <header className="topbar">
+        <a className="brand" href="/" aria-label="toy-navigate-router home">
+          <span>toy-navigate-router</span>
+        </a>
         <nav>
           {links.map((link) => (
             <a
@@ -28,15 +30,17 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
             </a>
           ))}
         </nav>
-      </aside>
+        <span className="nav-status">{matches.length} matches</span>
+      </header>
 
       <section className="content">
-        <header className="header">
+        <header className="page-header">
           <div>
+            <p className="eyebrow">Navigation API SPA router</p>
             <h1>{title}</h1>
             <p>{location.pathname}</p>
           </div>
-          <div className="badge">{matches.length} matches</div>
+          <div className="badge">same-document navigation</div>
         </header>
 
         {children}

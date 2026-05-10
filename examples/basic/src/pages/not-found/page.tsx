@@ -6,7 +6,8 @@ export default function NotFound() {
 
   return (
     <AppShell title="Not Found">
-      <section className="panel">
+      <section className="panel empty-state">
+        <p className="eyebrow">Catch-all route</p>
         <h2>404</h2>
         <p>{location.pathname} に一致する route がない。</p>
       </section>

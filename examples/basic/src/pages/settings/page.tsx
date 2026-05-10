@@ -16,14 +16,25 @@ export default function Settings() {
   return (
     <AppShell title="Settings">
       <section className="panel settings">
-        <label className="toggle">
-          <input
-            checked={dirty}
-            type="checkbox"
-            onChange={(event) => setDirty(event.currentTarget.checked)}
-          />
-          <span>未保存の変更あり</span>
-        </label>
+        <div>
+          <p className="eyebrow">Before navigate hooks</p>
+          <h2>Blocking state</h2>
+        </div>
+
+        <div className="setting-row">
+          <div>
+            <strong>Unsaved changes</strong>
+            <span>Navigation will be blocked while this is enabled.</span>
+          </div>
+          <label className="toggle">
+            <input
+              checked={dirty}
+              type="checkbox"
+              onChange={(event) => setDirty(event.currentTarget.checked)}
+            />
+            <span>{dirty ? "On" : "Off"}</span>
+          </label>
+        </div>
 
         <div className="segmented" aria-label="blocking mode">
           <button
@@ -43,7 +54,7 @@ export default function Settings() {
         </div>
 
         <button className="primary" type="button" onClick={() => void navigate("/users/1")}>
-          Programmatic navigation
+          Navigate to /users/1
         </button>
       </section>
 
