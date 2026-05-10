@@ -1,4 +1,4 @@
-# toy-navigate-router
+# toy-navigation-router
 
 Navigation API 専用の小さな React SPA router。
 
@@ -14,7 +14,7 @@ Navigation API 専用の小さな React SPA router。
 
 ```tsx
 // src/router.ts
-import { createRouter } from "toy-navigate-router";
+import { createRouter } from "toy-navigation-router";
 
 export const router = createRouter({
   routes: [
@@ -49,7 +49,7 @@ export const router = createRouter({
 ```tsx
 // src/main.tsx
 import { createRoot } from "react-dom/client";
-import { RouterProvider } from "toy-navigate-router/react";
+import { RouterProvider } from "toy-navigation-router/react";
 import { router } from "./router";
 
 createRoot(document.getElementById("root")!).render(
@@ -87,7 +87,7 @@ export function Navigation() {
 親 route の component で `<Outlet />` を置くと、次の depth の route component が描画される。
 
 ```tsx
-import { Outlet } from "toy-navigate-router/react";
+import { Outlet } from "toy-navigation-router/react";
 
 export default function UsersPage() {
   return (
@@ -102,7 +102,7 @@ export default function UsersPage() {
 ### path parameter を読む
 
 ```tsx
-import { useParams } from "toy-navigate-router/react";
+import { useParams } from "toy-navigation-router/react";
 
 export default function UserDetailPage() {
   const params = useParams<{ id: string }>();
@@ -114,7 +114,7 @@ export default function UserDetailPage() {
 ### programmatic navigation
 
 ```tsx
-import { useNavigate } from "toy-navigate-router/react";
+import { useNavigate } from "toy-navigation-router/react";
 
 export function SaveButton() {
   const navigate = useNavigate();
@@ -161,8 +161,8 @@ type RouteObject = {
 `useBeforeNavigate` は navigation の commit 前に呼ばれる。戻り値で遷移の許可、ブロック、redirect を制御できる。
 
 ```tsx
-import { block, redirect } from "toy-navigate-router";
-import { useBeforeNavigate } from "toy-navigate-router/react";
+import { block, redirect } from "toy-navigation-router";
+import { useBeforeNavigate } from "toy-navigation-router/react";
 
 export function Guard({ signedIn }: { signedIn: boolean }) {
   useBeforeNavigate(true, ({ to }) => {
@@ -194,7 +194,7 @@ cross-origin redirect は許可されない。
 
 ```tsx
 import { useState } from "react";
-import { useBlocker } from "toy-navigate-router/react";
+import { useBlocker } from "toy-navigation-router/react";
 
 export function EditPage() {
   const [dirty, setDirty] = useState(false);
@@ -222,7 +222,7 @@ export function EditPage() {
 
 ## React hooks
 
-`toy-navigate-router/react` から以下を利用できる。
+`toy-navigation-router/react` から以下を利用できる。
 
 - `RouterProvider`
 - `Outlet`
@@ -237,7 +237,7 @@ export function EditPage() {
 
 ## Core API
 
-`toy-navigate-router` から以下を利用できる。
+`toy-navigation-router` から以下を利用できる。
 
 - `createRouter`
 - `redirect`
@@ -247,13 +247,13 @@ export function EditPage() {
 - `RouteNotFoundError`
 - `CrossOriginRedirectError`
 - `RouterProviderMissingError`
-- `ToyNavigateRouterError`
+- `ToyNavigationRouterError`
 
 ## workspace 構成
 
 ```txt
-packages/toy-navigate-router
+packages/toy-navigation-router
 examples/basic
 ```
 
-`packages/toy-navigate-router` が library 本体、`examples/basic` が Vite + React の動作確認用 example。
+`packages/toy-navigation-router` が library 本体、`examples/basic` が Vite + React の動作確認用 example。

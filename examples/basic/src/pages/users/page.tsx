@@ -1,4 +1,4 @@
-import { Outlet } from "toy-navigate-router/react";
+import { Outlet } from "toy-navigation-router/react";
 import { AppShell } from "../../shell";
 
 export default function Users() {

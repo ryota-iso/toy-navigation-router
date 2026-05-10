@@ -1,4 +1,4 @@
-import { useLocation } from "toy-navigate-router/react";
+import { useLocation } from "toy-navigation-router/react";
 import { AppShell } from "../../shell";
 
 export default function NotFound() {

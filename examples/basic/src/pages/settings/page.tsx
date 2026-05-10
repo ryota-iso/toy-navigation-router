@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useBlocker, useBeforeNavigate, useNavigate } from "toy-navigate-router/react";
-import { block } from "toy-navigate-router";
+import { useBlocker, useBeforeNavigate, useNavigate } from "toy-navigation-router/react";
+import { block } from "toy-navigation-router";
 import { AppShell } from "../../shell";
 
 export default function Settings() {

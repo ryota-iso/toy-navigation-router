@@ -1,19 +1,21 @@
-export class ToyNavigateRouterError extends Error {
+export class ToyNavigationRouterError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = "ToyNavigateRouterError";
+    this.name = "ToyNavigationRouterError";
     Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 
-export class NavigationApiUnavailableError extends ToyNavigateRouterError {
+export class NavigationApiUnavailableError extends ToyNavigationRouterError {
   constructor() {
-    super("Navigation API is required. toy-navigate-router does not support History API fallback.");
+    super(
+      "Navigation API is required. toy-navigation-router does not support History API fallback.",
+    );
     this.name = "NavigationApiUnavailableError";
   }
 }
 
-export class NavigationBlockedError extends ToyNavigateRouterError {
+export class NavigationBlockedError extends ToyNavigationRouterError {
   readonly reason?: string;
 
   constructor(reason?: string) {
@@ -26,14 +28,14 @@ export class NavigationBlockedError extends ToyNavigateRouterError {
   }
 }
 
-export class RouteNotFoundError extends ToyNavigateRouterError {
+export class RouteNotFoundError extends ToyNavigationRouterError {
   constructor(pathname: string) {
     super(`No route matched: ${pathname}`);
     this.name = "RouteNotFoundError";
   }
 }
 
-export class CrossOriginRedirectError extends ToyNavigateRouterError {
+export class CrossOriginRedirectError extends ToyNavigationRouterError {
   readonly to: string;
 
   constructor(to: string) {
@@ -43,7 +45,7 @@ export class CrossOriginRedirectError extends ToyNavigateRouterError {
   }
 }
 
-export class RouterProviderMissingError extends ToyNavigateRouterError {
+export class RouterProviderMissingError extends ToyNavigationRouterError {
   constructor() {
     super("useRouter must be used inside RouterProvider.");
     this.name = "RouterProviderMissingError";

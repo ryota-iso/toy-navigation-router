@@ -12,8 +12,8 @@
     "skipLibCheck": true,
     "types": ["vite/client"],
     "paths": {
-      "toy-navigate-router": ["../../packages/toy-navigate-router/src/index.ts"],
-      "toy-navigate-router/react": ["../../packages/toy-navigate-router/src/react.ts"]
+      "toy-navigation-router": ["../../packages/toy-navigation-router/src/index.ts"],
+      "toy-navigation-router/react": ["../../packages/toy-navigation-router/src/react.ts"]
     }
   },
   "include": ["src", "vite.config.ts"]

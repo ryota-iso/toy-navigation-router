@@ -1,4 +1,4 @@
-import { createRouter } from "toy-navigate-router";
+import { createRouter } from "toy-navigation-router";
 
 export const router = createRouter({
   routes: [

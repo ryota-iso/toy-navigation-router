@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { RouterProvider } from "toy-navigate-router/react";
+import { RouterProvider } from "toy-navigation-router/react";
 import { router } from "./router";
 import "./styles.css";
 

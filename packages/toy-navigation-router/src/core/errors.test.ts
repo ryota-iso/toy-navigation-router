@@ -5,7 +5,7 @@ import {
   NavigationBlockedError,
   RouteNotFoundError,
   RouterProviderMissingError,
-  ToyNavigateRouterError,
+  ToyNavigationRouterError,
 } from "./errors";
 
 describe("router errors", () => {
@@ -15,8 +15,8 @@ describe("router errors", () => {
     new RouteNotFoundError("/unknown"),
     new CrossOriginRedirectError("https://example.com/login"),
     new RouterProviderMissingError(),
-  ])("$name inherits from ToyNavigateRouterError", (error) => {
-    expect(error).toBeInstanceOf(ToyNavigateRouterError);
+  ])("$name inherits from ToyNavigationRouterError", (error) => {
+    expect(error).toBeInstanceOf(ToyNavigationRouterError);
     expect(error).toBeInstanceOf(Error);
   });
 

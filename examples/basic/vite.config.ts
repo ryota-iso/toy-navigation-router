@@ -1,16 +1,17 @@
 import { defineConfig } from "vite-plus";
 
-const routerPackage = new URL("../../packages/toy-navigate-router/src/", import.meta.url).pathname;
+const routerPackage = new URL("../../packages/toy-navigation-router/src/", import.meta.url)
+  .pathname;
 
 export default defineConfig({
   resolve: {
     alias: [
       {
-        find: /^toy-navigate-router\/react$/,
+        find: /^toy-navigation-router\/react$/,
         replacement: `${routerPackage}react.ts`,
       },
       {
-        find: /^toy-navigate-router$/,
+        find: /^toy-navigation-router$/,
         replacement: `${routerPackage}index.ts`,
       },
     ],

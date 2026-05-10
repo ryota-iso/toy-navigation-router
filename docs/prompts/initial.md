@@ -1,8 +1,8 @@
-# 実装計画書: `toy-navigate-router`
+# 実装計画書: `toy-navigation-router`
 
 ## 目的
 
-`toy-navigate-router` という名前の React SPA 向けルーティングライブラリを実装する。
+`toy-navigation-router` という名前の React SPA 向けルーティングライブラリを実装する。
 
 この router は **Navigation API 専用** とする。`<a href="/path">` を使った navigation を `NavigateEvent` で捕捉して SPA 遷移に変換する。
 
@@ -16,7 +16,7 @@ Vite+ は `vp check` で format / lint / type check をまとめて実行でき�
 
 ### 採用する仕様
 
-* package name: `toy-navigate-router`
+* package name: `toy-navigation-router`
 * runtime dependency: 原則なし
 * React は `peerDependencies`
 * Navigation API のみ対応
@@ -92,7 +92,7 @@ export {
 
 ```tsx
 // src/router.ts
-import { createRouter } from 'toy-navigate-router';
+import { createRouter } from 'toy-navigation-router';
 
 export const router = createRouter({
   routes: [
@@ -127,7 +127,7 @@ export const router = createRouter({
 ```tsx
 // src/main.tsx
 import { createRoot } from 'react-dom/client';
-import { RouterProvider } from 'toy-navigate-router/react';
+import { RouterProvider } from 'toy-navigation-router/react';
 import { router } from './router';
 
 createRoot(document.getElementById('root')!).render(
@@ -157,7 +157,7 @@ export default function Home() {
 ## nested route
 
 ```tsx
-import { Outlet } from 'toy-navigate-router/react';
+import { Outlet } from 'toy-navigation-router/react';
 
 export default function Users() {
   return (
@@ -172,7 +172,7 @@ export default function Users() {
 ## params
 
 ```tsx
-import { useParams } from 'toy-navigate-router/react';
+import { useParams } from 'toy-navigation-router/react';
 
 export default function UserDetail() {
   const params = useParams<{ id: string }>();
@@ -184,7 +184,7 @@ export default function UserDetail() {
 ## 遷移前 hook
 
 ```tsx
-import { useBeforeNavigate } from 'toy-navigate-router/react';
+import { useBeforeNavigate } from 'toy-navigation-router/react';
 
 export default function EditPage() {
   const [dirty, setDirty] = useState(false);
@@ -202,7 +202,7 @@ export default function EditPage() {
 ## blocker hook
 
 ```tsx
-import { useBlocker } from 'toy-navigate-router/react';
+import { useBlocker } from 'toy-navigation-router/react';
 
 export default function EditPage() {
   const [dirty, setDirty] = useState(false);
@@ -235,7 +235,7 @@ export default function EditPage() {
 テストは必要に応じてコロケーションに配置
 
 ```txt
-toy-navigate-router/
+toy-navigation-router/
   package.json
   tsconfig.json
   vite.config.ts
@@ -275,7 +275,7 @@ toy-navigate-router/
 
 ```json
 {
-  "name": "toy-navigate-router",
+  "name": "toy-navigation-router",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
@@ -623,7 +623,7 @@ export function getNavigation(): ToyNavigation {
 
   if (!navigation) {
     throw new Error(
-      'Navigation API is required. toy-navigate-router does not support History API fallback.',
+      'Navigation API is required. toy-navigation-router does not support History API fallback.',
     );
   }
 
@@ -1638,7 +1638,7 @@ export function createRouter(options: CreateRouterOptions): Router {
 以下は存在しない。
 
 ```ts
-import { Link } from 'toy-navigate-router/react';
+import { Link } from 'toy-navigation-router/react';
 ```
 
 ## Navigation API 非対応環境
@@ -1646,7 +1646,7 @@ import { Link } from 'toy-navigate-router/react';
 `navigation` がない環境では起動時に以下の error を投げる。
 
 ```txt
-Navigation API is required. toy-navigate-router does not support History API fallback.
+Navigation API is required. toy-navigation-router does not support History API fallback.
 ```
 
 ## params
@@ -1953,7 +1953,7 @@ vp pack
 以下を満たしたら完了。
 
 ```txt
-toy-navigate-router
+toy-navigation-router
   - Navigation API only
   - fallbackなし
   - <a href>でSPA遷移

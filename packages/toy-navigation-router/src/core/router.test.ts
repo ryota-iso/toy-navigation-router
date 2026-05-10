@@ -4,7 +4,7 @@ import {
   CrossOriginRedirectError,
   NavigationApiUnavailableError,
   NavigationBlockedError,
-  ToyNavigateRouterError,
+  ToyNavigationRouterError,
 } from "./errors";
 import type { ToyNavigateEvent, ToyNavigation, ToyNavigationResult } from "./navigation-api";
 import { block, redirect } from "./navigation-result";
@@ -187,10 +187,10 @@ describe("RouterImpl", () => {
     try {
       router.start();
     } catch (error) {
-      expect(error).toBeInstanceOf(ToyNavigateRouterError);
+      expect(error).toBeInstanceOf(ToyNavigationRouterError);
       expect(error).toHaveProperty(
         "message",
-        "Navigation API is required. toy-navigate-router does not support History API fallback.",
+        "Navigation API is required. toy-navigation-router does not support History API fallback.",
       );
     }
   });

@@ -1,4 +1,4 @@
-import { useParams } from "toy-navigate-router/react";
+import { useParams } from "toy-navigation-router/react";
 
 export default function UserDetail() {
   const params = useParams<{ id: string }>();

@@ -1,5 +1,5 @@
 {
-  "name": "toy-navigate-router-basic-example",
+  "name": "toy-navigation-router-basic-example",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
   "dependencies": {
     "react": "catalog:",
     "react-dom": "catalog:",
-    "toy-navigate-router": "workspace:*"
+    "toy-navigation-router": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "catalog:",

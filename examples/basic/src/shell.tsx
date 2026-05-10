@@ -1,4 +1,4 @@
-import { useLocation, useMatches } from "toy-navigate-router/react";
+import { useLocation, useMatches } from "toy-navigation-router/react";
 import type { ReactNode } from "react";
 
 const links = [
@@ -16,8 +16,8 @@ export function AppShell({ title, children }: { title: string; children: ReactNo
   return (
     <main className="app">
       <header className="topbar">
-        <a className="brand" href="/" aria-label="toy-navigate-router home">
-          <span>toy-navigate-router</span>
+        <a className="brand" href="/" aria-label="toy-navigation-router home">
+          <span>toy-navigation-router</span>
         </a>
         <nav>
           {links.map((link) => (
